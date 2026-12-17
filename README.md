@@ -2,7 +2,7 @@
 
 **Up to 60 cars in one race** in *Need for Speed: Hot Pursuit 2* (PC): you + 15 rivals + 40 traffic cars, or you + 11 rivals + 8 cops + 40 traffic cars with Police On. The original game stops at 16.
 
-> **Early access (v0.9.9.9):** not bug free — feedback and bug reports are welcome.
+> **v1.0.0.0:** fixes a crash on the loading screen with 60 cars, and no longer writes a log to your disk while you play. Feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
@@ -23,7 +23,7 @@ Pick **ONE** of three packages. They contain the same `carslots.dll`; only the m
 | **DXVK** | `d3d8.dll` + DXVK 3.1.1 (Vulkan, included) | PCs that need DXVK to run the game. Needs Vulkan 1.3. Does not work with an ASI loader installed as `dinput.dll` |
 | **ASI** | `scripts\NFSHP2-host.asi` for the Ultimate ASI Loader | players who use ASI mods (hp2wsfix, HD Reflections) or keep DXVK / d3d8to9 in the `d3d8.dll` slot |
 
-Already using the **Weather mod 0.9.2.0**? Take the package with the same name: both carry the very same mod host, so both mods run together.
+Already using the **Weather mod**? Take the package with the same name: either mod host runs both mods. If your Weather mod is 0.9.2.1 or older, copy the Car Slots package last, so that the newer mod host stays.
 Not sure which package a file is from? Right-click the mod host (`d3d8.dll` or `NFSHP2-host.asi`) → Properties → Details → Product version.
 
 ---
@@ -57,7 +57,9 @@ The game keeps at most 16 cars on the track. That is not one limit but more than
 2. **Standard / DXVK:** rename another wrapper's `d3d8.dll` (dgVoodoo, DXVK…) to `d3d8.dll.bak` — the Weather or Kintoun mod's `d3d8.dll` can simply be replaced. Copy `d3d8.dll` and the `Mod` folder from the zip.
    **ASI:** delete a `d3d8.dll` that is a mod host (Weather / Car Slots Standard or DXVK, Weather v0.9.0.0, Kintoun); keep one from hp2wsfix, DXVK or dgVoodoo. Copy `scripts` and `Mod`. No ASI loader yet? Also copy `ASI Loader\dinput.dll` next to `nfshp2.exe`.
 3. Start the game: Quick Race → Single Challenge → set Number of Opponents to Full Grid 2x and Traffic to the step you like.
-4. Check: `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`) contains `[carslots] carslots 0.9.9.9`.
+4. Check: in Challenge Setup, Traffic goes up to On 10x and Number of Opponents has Full Grid 2x. If the menu looks like the original one, the mod is not loaded.
+
+Updating from 0.9.9.9: replace all files with the new ones.
 
 The full guide (uninstalling, every file in the zip) is `readme.txt` in each zip.
 
@@ -69,7 +71,7 @@ Every setting is explained in English, Japanese and Chinese. The file is read wh
 | `TrafficStyle` | 1 | 0 = the original traffic AI (every car the same speed, no gap kept) |
 | `TrafficSpeedPercent` | 100 | traffic speed, 50–150 is sensible |
 | `MenuOptions` | 1 | 0 = the original Challenge Setup menu |
-| `Diagnostics` | 0 | 1 = write car counts, cops and traffic to the log (turn on for a bug report) |
+| `Diagnostics` | 0 | 1 = also note car counts, cops and traffic in the log (for a bug report, together with `Log=1` in `Mod\NFSHP2-host.ini`) |
 | `Enabled` | 1 | 0 = the original car counts |
 
 Leave the other settings as they are: they belong together.
@@ -84,13 +86,16 @@ Leave the other settings as they are: they belong together.
 - Not tested online — do not use it in multiplayer races.
 
 ### Bug reports
-Set `Diagnostics = 1` in `Mod\carslots\NFSHP2-carslots.ini`, play until the problem happens again, then open an [Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues) and attach `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`). Set it back to 0 afterwards.
+While you play, the log stays in memory and nothing is written to your disk.
+
+- **The game crashed with an error window:** the log was saved at that moment. Open an [Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues) and attach `Mod\NFSHP2-mods.log` (ASI: `scripts\NFSHP2-mods.log`).
+- **Anything else:** set `Log=1` in `Mod\NFSHP2-host.ini` and `Diagnostics = 1` in `Mod\carslots\NFSHP2-carslots.ini`, play until it happens again, then attach the same file. Set both back to 0 afterwards.
 
 ---
 
 ## 日本語
 
-*Need for Speed: Hot Pursuit 2*（PC 版）で **1 レース最大 60 台**：プレイヤー + 対戦相手 15 + 一般車 40、Police On ならプレイヤー + 対戦相手 11 + 警察 8 + 一般車 40（元のゲームは 16 台まで）。**早期アクセス版です。** 感想・不具合報告を歓迎します。
+*Need for Speed: Hot Pursuit 2*（PC 版）で **1 レース最大 60 台**：プレイヤー + 対戦相手 15 + 一般車 40、Police On ならプレイヤー + 対戦相手 11 + 警察 8 + 一般車 40（元のゲームは 16 台まで）。感想・不具合報告を歓迎します。
 
 - 台数は **Quick Race → Challenge Setup** で選びます：Traffic Off / On 1x～10x（1 段ごとに一般車 4 台）、Number of Opponents One / Full Grid 1x / 2x（Single Race・Tournament も）、Lap Knockout は対戦相手 1～15（Police On なら 1～11）。
 - AI 対戦相手は最大 15 台が実際に走ります。一般車はレース中ずっとコース全体に現れます。
@@ -100,19 +105,19 @@ Set `Diagnostics = 1` in `Mod\carslots\NFSHP2-carslots.ini`, play until the prob
 
 **必要なもの：** `nfshp2.exe` **v2.42 No-CD fixed のみ**（LAA パッチ不要）、Windows 10 / 11。
 
-**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Weather MOD 0.9.2.0 を使っている場合は同じ名前のパッケージを（MOD ホストが同一なので併用できます）。
+**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Weather MOD を使っている場合は同じ名前のパッケージを選べば併用できます。Weather MOD が 0.9.2.1 以前なら、こちらを後にコピーしてください（新しい MOD ホストを残すため）。
 
 **インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。詳細は zip 内の `readme.txt` に。
 
 **既知の問題：** 一般車は走りながら前方に置かれるので、スタート直後は少なめ／エンジン音とホーンは 16 種類まで：車種ごとに 1 つ、17 車種目以降は無音（ini の `Audio = 1` で旧方式）／リセットされた車は約 2 秒ほかの車をすり抜けます（元のゲームの仕様）／Kintoun MOD とは同時に使えません／オンライン未対応。
 
-**不具合の報告：** `Mod\carslots\NFSHP2-carslots.ini` の `Diagnostics` を 1 にして（既定は 0）、もう一度起きるまで遊んでから [Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues) を開き、`Mod\NFSHP2-mods.log`（ASI 版は `scripts\NFSHP2-mods.log`）を添付してください。
+**不具合の報告：** プレイ中、ログはディスクに書き込まれません。エラーのウィンドウが出て落ちた場合は、その時点で `Mod\NFSHP2-mods.log`（ASI 版は `scripts\NFSHP2-mods.log`）に保存されるので、[Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues) に添付してください。それ以外の場合は `Mod\NFSHP2-host.ini` の `Log` と `Mod\carslots\NFSHP2-carslots.ini` の `Diagnostics` を両方 1 にし、もう一度起きるまで遊んでから同じファイルを添付してください（終わったら 0 に戻します）。
 
 ---
 
 ## 繁體中文
 
-讓 *Need for Speed: Hot Pursuit 2*（PC 版）**一場比賽最多 60 台車**：玩家 + 15 個對手 + 40 台一般車，Police On 時玩家 + 11 個對手 + 8 台警車 + 40 台一般車（原版最多 16 台）。**搶先體驗版**，歡迎回饋與回報問題。
+讓 *Need for Speed: Hot Pursuit 2*（PC 版）**一場比賽最多 60 台車**：玩家 + 15 個對手 + 40 台一般車，Police On 時玩家 + 11 個對手 + 8 台警車 + 40 台一般車（原版最多 16 台）。歡迎回饋與回報問題。
 
 - 車數在 **Quick Race → Challenge Setup** 裡選：Traffic Off / On 1x～10x（每一檔 4 台一般車）、Number of Opponents One / Full Grid 1x / 2x（Single Race 與 Tournament 也有），Lap Knockout 對手 1～15（Police On 時 1～11）。
 - 真正會比賽的 AI 對手最多 15 個；一般車整場比賽沿著整條賽道持續出現。
@@ -122,13 +127,13 @@ Set `Diagnostics = 1` in `Mod\carslots\NFSHP2-carslots.ini`, play until the prob
 
 **需求：** 只支援 `nfshp2.exe` **v2.42 No-CD fixed**（不需要 LAA patch）、Windows 10 / 11。
 
-**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Weather mod 0.9.2.0 的話請選同名套件（mod host 相同，可以一起用）。
+**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Weather mod 的話請選同名套件，可以一起用；Weather mod 是 0.9.2.1 或更舊時，請最後才複製本套件（留下較新的 mod host）。
 
 **安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。詳細說明見 zip 內的 `readme.txt`。
 
 **已知問題：** 一般車是邊開邊放到前方路上，起跑時較少／引擎聲與喇叭最多 16 種：每個車款一種，超過 16 種車款時多出來的沒有聲音（ini 設 `Audio = 1` 回到舊方式）／被重置的車約 2 秒內會穿過其他車（原版遊戲的設計）／不能和 Kintoun mod 同時使用／未支援連線對戰。
 
-**回報問題：** 先把 `Mod\carslots\NFSHP2-carslots.ini` 的 `Diagnostics` 改成 1（預設 0），再玩到問題出現，然後開一個 [Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues)，附上 `Mod\NFSHP2-mods.log`（ASI 版是 `scripts\NFSHP2-mods.log`）。
+**回報問題：** 遊玩時不會把 log 寫進硬碟。遊戲跳出錯誤視窗當掉時，當下會存成 `Mod\NFSHP2-mods.log`（ASI 版是 `scripts\NFSHP2-mods.log`），請開一個 [Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues) 附上它。其他問題請先把 `Mod\NFSHP2-host.ini` 的 `Log` 和 `Mod\carslots\NFSHP2-carslots.ini` 的 `Diagnostics` 都改成 1，再玩到問題出現，附上同一個檔案（之後兩個都改回 0）。
 
 ---
 
