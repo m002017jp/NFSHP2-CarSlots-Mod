@@ -2,7 +2,7 @@
 
 **Up to 60 cars in one race** in *Need for Speed: Hot Pursuit 2* (PC): you + 15 rivals + 40 traffic cars, or you + 11 rivals + 8 cops + 40 traffic cars with Police On. The original game stops at 16.
 
-> **v1.0.0.0:** fixes a crash on the loading screen with 60 cars, and no longer writes a log to your disk while you play. Feedback and bug reports are welcome.
+> **v1.0.0.1:** fixes a crash when the rivals' car is set to *Same* with Full Grid 2x, and your car's color in that race. Feedback and bug reports are welcome.
 
 [English](#english) ・ [日本語](#日本語) ・ [繁體中文](#繁體中文)
 
@@ -23,7 +23,7 @@ Pick **ONE** of three packages. They contain the same `carslots.dll`; only the m
 | **DXVK** | `d3d8.dll` + DXVK 3.1.1 (Vulkan, included) | PCs that need DXVK to run the game. Needs Vulkan 1.3. Does not work with an ASI loader installed as `dinput.dll` |
 | **ASI** | `scripts\NFSHP2-host.asi` for the Ultimate ASI Loader | players who use ASI mods (hp2wsfix, HD Reflections) or keep DXVK / d3d8to9 in the `d3d8.dll` slot |
 
-Already using the **Weather mod**? Take the package with the same name: either mod host runs both mods. If your Weather mod is 0.9.2.1 or older, copy the Car Slots package last, so that the newer mod host stays.
+Already using the **Weather mod**? Take the package with the same name: either mod host runs both mods. If your Weather mod is 0.9.4.0 or older, copy the Car Slots package last, so that the newer mod host stays. The Track Slots mod 0.9.9.9 has the same mod host, so the order does not matter for it.
 Not sure which package a file is from? Right-click the mod host (`d3d8.dll` or `NFSHP2-host.asi`) → Properties → Details → Product version.
 
 ---
@@ -80,9 +80,10 @@ Leave the other settings as they are: they belong together.
 ### Known issues
 - Traffic is placed on the road ahead of you as you drive, so there are only a few cars at the start and more as the race goes on.
 - The game has 16 engine/horn sounds: each car model gets one and every car plays its own model's sound. With more than 16 different models in one race, the models left over are silent (`Audio = 1` in the ini: the old way, cars 17 and up share car 16's sound).
-- After a car is reset to the road, it passes through other cars for about 2 seconds. That is the original game's behaviour (it keeps a reset car from landing inside another one); with 60 cars you simply notice it more.
+- After a car is reset to the road, it passes through other cars for about 2 seconds. That is the original game's behavior (it keeps a reset car from landing inside another one); with 60 cars you simply notice it more.
 - On one Mediterranean track one rival can start beside the road.
 - Kintoun mod: the extra cars stay cars (no clouds). Use one mod at a time.
+- One car model can be on the track at most 8 times, each with its own color. With the rivals' car set to *Same* and Full Grid 2x, the 9th to 12th car of your model have the same color as four other rivals; your own car keeps the color you picked.
 - Very large hp2wsfix `[MEMORY]` values can leave too little memory for the mods; `memRender=512`, `memCars=128` were reported to work with the Weather mod.
 - Not tested online — do not use it in multiplayer races.
 
@@ -108,11 +109,11 @@ While you play, the log stays in memory and nothing is written to your disk.
 
 MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) でゲームが 2 GB ではなく 4 GB 使えるようになります（この MOD はパッチ済みの exe でも動作します）。
 
-**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Weather MOD を使っている場合は同じ名前のパッケージを選べば併用できます。Weather MOD が 0.9.2.1 以前なら、こちらを後にコピーしてください（新しい MOD ホストを残すため）。
+**パッケージ：** 標準版（Windows の Direct3D 8）、DXVK 版（DXVK 3.1.1 同梱、Vulkan 1.3 が必要）、ASI 版（Ultimate ASI Loader 用。hp2wsfix・HD Reflections・d3d8to9 対応）。**1 つだけ**選び、混ぜないでください。Weather MOD を使っている場合は同じ名前のパッケージを選べば併用できます。Weather MOD が 0.9.4.0 以前なら、こちらを後にコピーしてください（新しい MOD ホストを残すため）。Track Slots MOD 0.9.9.9 はホストが同じなので順番は関係ありません。
 
 **インストール：** ゲームを閉じ、標準版・DXVK 版は `d3d8.dll` と `Mod`、ASI 版は `scripts` と `Mod` を `nfshp2.exe` のフォルダーにコピー。詳細は zip 内の `readme.txt` に。
 
-**既知の問題：** 一般車は走りながら前方に置かれるので、スタート直後は少なめ／エンジン音とホーンは 16 種類まで：車種ごとに 1 つ、17 車種目以降は無音（ini の `Audio = 1` で旧方式）／リセットされた車は約 2 秒ほかの車をすり抜けます（元のゲームの仕様）／Kintoun MOD とは同時に使えません／オンライン未対応。
+**既知の問題：** 一般車は走りながら前方に置かれるので、スタート直後は少なめ／エンジン音とホーンは 16 種類まで：車種ごとに 1 つ、17 車種目以降は無音（ini の `Audio = 1` で旧方式）／リセットされた車は約 2 秒ほかの車をすり抜けます（元のゲームの仕様）／Kintoun MOD とは同時に使えません／対戦相手の車を Same、Full Grid 2x にすると、同じ車種の 9～12 台目はほかの対戦相手 4 台と同じ色（自分の車は選んだ色のまま）／オンライン未対応。
 
 **不具合の報告：** プレイ中、ログはディスクに書き込まれません。エラーのウィンドウが出て落ちた場合は、その時点で `Mod\NFSHP2-mods.log`（ASI 版は `scripts\NFSHP2-mods.log`）に保存されるので、[Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues) に添付してください。それ以外の場合は `Mod\NFSHP2-host.ini` の `Log` と `Mod\carslots\NFSHP2-carslots.ini` の `Diagnostics` を両方 1 にし、もう一度起きるまで遊んでから同じファイルを添付してください（終わったら 0 に戻します）。
 
@@ -132,11 +133,11 @@ MOD を多数・大きいものと併用する場合は、[NFSHP2 LAA Patcher](h
 
 同時使用很多或很大的 mod 時，可以用 [NFSHP2 LAA Patcher](https://github.com/m002017jp/NFSHP2-LAA-Patcher) 讓遊戲使用 4 GB，而不是 2 GB（本 mod 在修改後的 exe 上也能執行）。
 
-**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Weather mod 的話請選同名套件，可以一起用；Weather mod 是 0.9.2.1 或更舊時，請最後才複製本套件（留下較新的 mod host）。
+**套件：** 標準版（Windows 內建 Direct3D 8）、DXVK 版（附 DXVK 3.1.1，需要 Vulkan 1.3）、ASI 版（給 Ultimate ASI Loader，支援 hp2wsfix、HD Reflections 與 d3d8to9）。**只選一種**，不要混用。已經在用 Weather mod 的話請選同名套件，可以一起用；Weather mod 是 0.9.4.0 或更舊時，請最後才複製本套件（留下較新的 mod host）。Track Slots mod 0.9.9.9 的 mod host 相同，順序沒有關係。
 
 **安裝：** 關閉遊戲，標準版／DXVK 版把 `d3d8.dll` 與 `Mod`、ASI 版把 `scripts` 與 `Mod` 複製到 `nfshp2.exe` 所在的資料夾。詳細說明見 zip 內的 `readme.txt`。
 
-**已知問題：** 一般車是邊開邊放到前方路上，起跑時較少／引擎聲與喇叭最多 16 種：每個車款一種，超過 16 種車款時多出來的沒有聲音（ini 設 `Audio = 1` 回到舊方式）／被重置的車約 2 秒內會穿過其他車（原版遊戲的設計）／不能和 Kintoun mod 同時使用／未支援連線對戰。
+**已知問題：** 一般車是邊開邊放到前方路上，起跑時較少／引擎聲與喇叭最多 16 種：每個車款一種，超過 16 種車款時多出來的沒有聲音（ini 設 `Audio = 1` 回到舊方式）／被重置的車約 2 秒內會穿過其他車（原版遊戲的設計）／不能和 Kintoun mod 同時使用／對手車款設成 Same、選 Full Grid 2x 時，同款的第 9～12 台會和另外四個對手同色（你自己的車維持你選的顏色）／未支援連線對戰。
 
 **回報問題：** 遊玩時不會把 log 寫進硬碟。遊戲跳出錯誤視窗當掉時，當下會存成 `Mod\NFSHP2-mods.log`（ASI 版是 `scripts\NFSHP2-mods.log`），請開一個 [Issue](https://github.com/m002017jp/NFSHP2-CarSlots-Mod/issues) 附上它。其他問題請先把 `Mod\NFSHP2-host.ini` 的 `Log` 和 `Mod\carslots\NFSHP2-carslots.ini` 的 `Diagnostics` 都改成 1，再玩到問題出現，附上同一個檔案（之後兩個都改回 0）。
 
